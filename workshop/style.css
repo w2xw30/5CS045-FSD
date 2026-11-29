@@ -1,14 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Roboto:wght@100..900&display=swap');
 
-*{
-	margin: 0px;
-	font-family: 'Poppins', sans-serif;
+* {
+    margin: 0px;
+    font-family: 'Poppins', sans-serif;
 }
 
 .site-header {
     padding: 5px 40px;
     background-color: white;
-    border-bottom: 1px solid #eeeeee;
+    border-bottom: 1px solid whitesmoke;
 }
 
 nav {
@@ -23,9 +23,8 @@ nav {
 .logo {
     font-size: 24px;
     font-weight: 700;
-    color: #222;
-	text-decoration: none;
-
+    color: black;
+    text-decoration: none;
 }
 
 .logo span {
@@ -39,7 +38,7 @@ nav {
 }
 
 .nav-links a {
-    color: #555;
+    color: dimgray;
     font-size: 14px;
     font-weight: 500;
     transition: color 0.2s ease;
@@ -50,17 +49,15 @@ nav {
     color: purple;
 }
 
-
-li{
-	list-style-type: none;
+li {
+    list-style-type: none;
 }
 
-.nav-links{
-	display: flex;
-	align-items: center;
-	gap: 10px;
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
-
 
 .primary-button {
     background-color: purple;
@@ -77,10 +74,10 @@ li{
 .primary-button:hover {
     background-color: white;
     color: purple;
-    border: solid purple 1px ;
+    border: solid purple 1px;
 }
 
-.secondary-button{
+.secondary-button {
     background-color: white;
     color: purple;
     border: none;
@@ -95,33 +92,30 @@ li{
 .secondary-button:hover {
     background-color: purple;
     color: white;
-    border: solid purple 1px ;
+    border: solid purple 1px;
 }
 
-
-.popular{
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	margin: 20px 100px;
-	gap: 20px;
+.popular {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 20px 100px;
+    gap: 20px;
 }
 
-.cards{
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 20px;
-
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
 }
 
 .popular h2 {
     margin: 10px 0;
 }
 
-.popular p{
+.popular p {
     margin: 5px 0;
 }
-
 
 .popular > div > span {
     display: inline-block;
@@ -131,22 +125,20 @@ li{
     font-weight: 500;
 }
 
-.card{
+.card {
     display: flex;
     flex-direction: column;
     gap: 10px;
-	padding: 20px 20px;
-	border: 1px solid grey;
-	border-radius: 20px;
+    padding: 20px 20px;
+    border: 1px solid gray;
+    border-radius: 20px;
 }
 
-.download-details{
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-
+.download-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
-
 
 .content-layout {
     display: flex;
@@ -171,21 +163,20 @@ li{
     flex-direction: column;
     gap: 15px;
     padding: 0;
-
 }
 
 .content-layout aside .links a {
     display: block;
-    color: #555;
+    color: dimgray;
     padding: 10px;
     border-radius: 8px;
     transition: 0.2s;
-        text-decoration: none;
+    text-decoration: none;
 }
 
 .content-layout aside .links a:hover {
-    background-color: #e9e9ff;
-    color: #6366f1;
+    background-color: lavender;
+    color: slateblue;
 }
 
 .content-layout > div {
@@ -208,18 +199,18 @@ li{
     margin: 50px 100px;
     padding: 50px 30px;
 
-    background-color: #f5f0ff;
+    background-color: lavender;
     border-radius: 20px;
     text-align: center;
 }
 
 .hero h1 {
     font-size: 40px;
-    color: #222;
+    color: black;
 }
 
 .hero p {
-    color: #666;
+    color: dimgray;
     max-width: 700px;
     text-align: center;
 }
@@ -242,7 +233,7 @@ li{
 .hero-search input {
     width: 350px;
     padding: 12px;
-    border: 1px solid #ccc;
+    border: 1px solid silver;
     border-radius: 8px;
 }
 
@@ -257,7 +248,7 @@ li{
 .suggestions {
     padding: 6px 12px;
     background-color: white;
-    border: 1px solid #ddd;
+    border: 1px solid lightgray;
     border-radius: 20px;
     font-size: 13px;
 }
@@ -268,23 +259,20 @@ li{
     align-items: center;
     justify-content: center;
     gap: 15px;
-
     margin: 30px 100px;
     padding: 40px;
-
-    background-color: #f9f9f9;
     border-radius: 20px;
     text-align: center;
 }
 
 .demo h2 {
     font-size: 28px;
-    color: #222;
+    color: black;
 }
 
 .demo p {
     max-width: 700px;
-    color: #666;
+    color: dimgray;
     text-align: center;
 }
 
@@ -303,7 +291,7 @@ li{
     margin: 50px 100px;
     padding: 40px;
 
-    background-color: #f5f0ff;
+    background-color: lavender;
     border-radius: 20px;
 }
 
@@ -322,7 +310,7 @@ li{
 }
 
 .advertisement figcaption {
-    color: #666;
+    color: dimgray;
 }
 
 .advertisement h2 {
@@ -350,7 +338,7 @@ footer p {
 }
 
 .footer-mail a {
-    color: #c084fc;
+    color: plum;
     text-decoration: none;
 }
 
@@ -359,10 +347,8 @@ footer p {
 }
 
 footer small {
-    color: #aaa;
+    color: darkgray;
 }
-
-
 
 @media (max-width: 1024px) {
 
@@ -468,7 +454,6 @@ footer small {
         font-size: 30px;
     }
 }
-
 
 @media (max-width: 480px) {
 
