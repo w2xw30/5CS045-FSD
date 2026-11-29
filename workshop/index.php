@@ -58,7 +58,7 @@
 
 
     <video width="400" controls>
-  <source src="boy.mp4" type="video/mp4">
+  <source src="media/boy.mp4" type="video/mp4">
   <source src="mov_bbb.ogg" type="video/ogg">
   Your browser does not support HTML video.
 </video>
@@ -77,104 +77,137 @@
   </aside>
 
   <div>
+  
+<div>
+  <section class="popular">
+    <div>
+      <p>Our trending courses</p>
+      <h2>Recommended Study Guides</h2>
+      <p>Curated lecture notes and chapter digests written by top students</p>
+      <span>View all the guides</span>
+
+      <?php
+        require_once "functions.php";
+
+        $courses = [
+          [
+            "name" => "Linear Algebra Master Notes",
+            "description" => "Comprehensive 48-page synthesis covering vector spaces, matrix eigenvalues, and singular value decomposition.",
+            "downloads" => 12.8,
+            "popularity" => "Famous",
+          ],
+          [
+            "name" => "Calculus & Optimization",
+            "description" => "Complete guide to derivatives, partial differentiation, gradient descent, and optimization techniques.",
+            "downloads" => 9.4,
+            "popularity" => "Famous",
+          ],
+          [
+            "name" => "Probability & Statistics",
+            "description" => "Essential concepts covering probability distributions, hypothesis testing, p-values, confidence intervals, and statistical inference.",
+            "downloads" => 8.7,
+            "popularity" => "Famous",
+          ],
+          [
+            "name" => "Machine Learning Fundamentals",
+            "description" => "Detailed notes on supervised learning, regression, classification, model evaluation, and feature engineering.",
+            "downloads" => 15.2,
+            "popularity" => "Famous",
+          ],
+          [
+            "name" => "Deep Learning Essentials",
+            "description" => "Comprehensive guide to neural networks, backpropagation, activation functions, CNNs, and deep learning architectures.",
+            "downloads" => 11.6,
+            "popularity" => "Semi-Famous",
+          ]
+        ];
+
+        $famous_courses = getCoursesByPopularity($courses,'Famous');
+
+        $total_time = getTotalWeeks($famous_courses);
+
+        echo "<span style='color:black; float:right;''>{$total_time}k total downloads</span>";
+
+        echo "<div class='cards'>";
+
+        foreach ($famous_courses as $c) {
+          echo "
+            <div class='card'>
+              <h3>{$c['name']}</h3>
+              <p>{$c['description']}</p>
+
+              <div class='download-details'>
+                <span>" . formatDownloads($c['downloads']) . "</span>
+                <button class='primary-button'>Download PDF</button>
+              </div>
+            </div>
+          ";
+        }
+
+        echo "</div>";
+      ?>
+    </div>
+  </section>
+
+
   <section class="popular">
   <div>
-  <p>Our trending courses</p>
-  <h2>Recommended Study Guides</h2>
-  <p>Curated lecture notes and chapter digests written by top students</p>
-  <span>View all the guides</span>
+    <p>Our trending Pods</p>
+    <h2>Recommended Listen</h2>
+    <p>Curated audio lessons and educational podcasts created for students</p>
+    <span>View all the Pods</span>
 
-  <?php
-  $courses = ["name"=>"Linear Algebra Master Notes","description"=>"","Comprehensive 48-page synthesis covering vector spaces, matrix eigenvalues, and singular value decomposition."=>"12.8k downloads"]
+    <?php
+      require_once "functions.php";
+      $pods = [
+        [
+          "name" => "Linear Algebra Master Podz",
+          "description" => "Comprehensive guide covering vector spaces, matrix eigenvalues, and singular value decomposition.",
+          "audio" => "horse.ogg",
+          "audio_mp3" => "media/correct.mp3"
+        ],
+        [
+          "name" => "Calculus & Optimization Podz",
+          "description" => "Learn derivatives, partial differentiation, gradient descent, and optimization techniques.",
+          "audio" => "calculus.ogg",
+          "audio_mp3" => "media/correct.mp3"
+        ]
+      ];
 
-  ?>
-  <div class="cards">
-    <div class="card">
-      <h3>Linear Algebra Master Notes</h3>
-      <p>Comprehensive 48-page synthesis covering vector spaces, matrix eigenvalues, and singular value decomposition.</p>
-      <div class="download-details">
-        <span>12.8k downloads</span>
-        <button class="primary-button">Download PDF</button>
-      </div>
-    </div>
 
-    <div class="card">
-      <h3>Linear Algebra Master Notes</h3>
-      <p>Comprehensive 48-page synthesis covering vector spaces, matrix eigenvalues, and singular value decomposition.</p>
-      <div class="download-details">
-        <span>12.8k downloads</span>
-        <button class="primary-button">Download PDF</button>
-      </div>
-    </div>
 
-    <div class="card">
-      <h3>Linear Algebra Master Notes</h3>
-      <p>Comprehensive 48-page synthesis covering vector spaces, matrix eigenvalues, and singular value decomposition.</p>
-      <div class="download-details">
-        <span>12.8k downloads</span>
-        <button class="primary-button">Download PDF</button>
-      </div>
-    </div>
+      $formattedPods = formattedName($pods);
 
-    <div class="card">
+      echo "<div class='cards'>";
 
-      <h3>Linear Algebra Master Notes</h3>
-      <p>Comprehensive 48-page synthesis covering vector spaces, matrix eigenvalues, and singular value decomposition.</p>
-      <div class="download-details">
-        <span>12.8k downloads</span>
-        <button class="primary-button">Download PDF</button>
-      </div>
-    </div>
+      foreach ($formattedPods as $p) {
+        echo "
+          <div class='card'>
+            <h3>{$p['display_name']}</h3>
+            <p>{$p['description']}</p>
 
-    <div class="card">
-      <h3>Linear Algebra Master Notes</h3>
-      <p>Comprehensive 48-page synthesis covering vector spaces, matrix eigenvalues, and singular value decomposition.</p>
-      <div class="download-details">
-        <span>12.8k downloads</span>
-        <button class="primary-button">Download PDF</button>
-      </div>
-    </div>
+            <audio controls>
+              <source src='{$p['audio']}' type='audio/ogg'>
+              <source src='{$p['audio_mp3']}' type='audio/mpeg'>
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+        ";
+      }
+
+      echo "</div>";
+    ?>
   </div>
 </section>
+</div>
 
-<section class="popular">
-  <div>
-  <p>Our trending Pods</p>
-  <h2>Recommended Listen</h2>
-  <p>Curated lecture notes and chapter digests written by top students</p>
-  <span>View all the Pods</span>
-  <div class="cards">
-        
-    <div class="card">
-
-      <h3>Linear Algebra Master Podz</h3>
-      <p>Comprehensive 48-page synthesis covering vector spaces, matrix eigenvalues, and singular value decomposition.</p>
-      <audio controls>
-  <source src="horse.ogg" type="audio/ogg">
-  <source src="correct.mp3" type="audio/mpeg">
-Your browser does not support the audio element.
-</audio>
-    </div>
-    <div class="card">
-
-      <h3>Linear Algebra Master Podz</h3>
-      <p>Comprehensive 48-page synthesis covering vector spaces, matrix eigenvalues, and singular value decomposition.</p>
-      <audio controls>
-  <source src="horse.ogg" type="audio/ogg">
-  <source src="correct.mp3" type="audio/mpeg">
-Your browser does not support the audio element.
-</audio>
-    </div>
-
-  </div>
-</section>
 </div>
   </div>
 
 
 <section class="advertisement">
 <figure>
-  <img src="podz.png" alt="him" style="width:400px">
+  <img src="media/podz.png" alt="him" style="width:400px">
   <figcaption>Brandin 'Podz' Podzeimski</figcaption>
 </figure>
     <div>
