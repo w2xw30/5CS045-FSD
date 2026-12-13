@@ -1,29 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PodzStudy</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<?php
+require __DIR__ . '/connect.php';
 
-  <header class="site-header">
-    <nav>
-      <a href="#" class="logo">Podz<span>Study</span></a>
-      <ul class="nav-links">
-        <li><a href="#work">Study</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#teaching">Course</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <button class="primary-button">
-        Get Started
-      </button>
+$stmt = $pdo->prepare(
+  'SELECT g.guide_id, g.title, g.description, g.downloads, g.guide_image,
+          c.category_name, l.level_name
+   FROM study_guide g
+   INNER JOIN category c ON g.category_id = c.category_id
+   INNER JOIN popularity_level l ON g.level_id = l.level_id
+   ORDER BY g.guide_id DESC'
+);
+$stmt->execute();
+$rows = $stmt->fetchAll();
 
-    </nav>
-  </header>
+$totalDownloads = array_sum(array_column($rows, 'downloads'));
 
+$stmt = $pdo->prepare(
+  'SELECT pod_id, title, description, audio_ogg, audio_mp3
+   FROM pod
+   ORDER BY pod_id'
+);
+$stmt->execute();
+$pods = $stmt->fetchAll();
+
+$pageTitle = 'PodzStudy';
+require __DIR__ . '/header.php';
+?>
 
 <main>
 
@@ -58,7 +59,7 @@
 
 
     <video width="400" controls>
-  <source src="media/boy.mp4" type="video/mp4">
+  <source src="uploads/boy.mp4" type="video/mp4">
   <source src="mov_bbb.ogg" type="video/ogg">
   Your browser does not support HTML video.
 </video>
@@ -77,137 +78,85 @@
   </aside>
 
   <div>
-  
-<div>
-  <section class="popular">
+
+  <section class="popular" id="work">
     <div>
       <p>Our trending courses</p>
       <h2>Recommended Study Guides</h2>
       <p>Curated lecture notes and chapter digests written by top students</p>
       <span>View all the guides</span>
+      <a href="add.php" class="add-link">+ Add study guide</a>
+      <span class="total-downloads"><?= number_format($totalDownloads / 1000, 1) ?>k total downloads</span>
 
-      <?php
-        require_once "functions.php";
+      <div class="cards">
+        <?php if (!$rows): ?>
+          <p class="empty-message">No records found.</p>
+        <?php endif; ?>
 
-        $courses = [
-          [
-            "name" => "Linear Algebra Master Notes",
-            "description" => "Comprehensive 48-page synthesis covering vector spaces, matrix eigenvalues, and singular value decomposition.",
-            "downloads" => 12.8,
-            "popularity" => "Famous",
-          ],
-          [
-            "name" => "Calculus & Optimization",
-            "description" => "Complete guide to derivatives, partial differentiation, gradient descent, and optimization techniques.",
-            "downloads" => 9.4,
-            "popularity" => "Famous",
-          ],
-          [
-            "name" => "Probability & Statistics",
-            "description" => "Essential concepts covering probability distributions, hypothesis testing, p-values, confidence intervals, and statistical inference.",
-            "downloads" => 8.7,
-            "popularity" => "Famous",
-          ],
-          [
-            "name" => "Machine Learning Fundamentals",
-            "description" => "Detailed notes on supervised learning, regression, classification, model evaluation, and feature engineering.",
-            "downloads" => 15.2,
-            "popularity" => "Famous",
-          ],
-          [
-            "name" => "Deep Learning Essentials",
-            "description" => "Comprehensive guide to neural networks, backpropagation, activation functions, CNNs, and deep learning architectures.",
-            "downloads" => 11.6,
-            "popularity" => "Semi-Famous",
-          ]
-        ];
+        <?php foreach ($rows as $row): ?>
+          <div class="card">
+            <?php if (!empty($row['guide_image'])): ?>
+              <img src="uploads/<?= rawurlencode($row['guide_image']) ?>" alt="">
+            <?php endif; ?>
+            <h3><?= htmlspecialchars($row['title']) ?></h3>
+            <p><?= htmlspecialchars($row['description'] ?? '') ?></p>
+            <p class="card-meta"><?= htmlspecialchars($row['category_name']) ?> &middot; <?= htmlspecialchars($row['level_name']) ?></p>
 
-        $famous_courses = getCoursesByPopularity($courses,'Famous');
-
-        $total_time = getTotalWeeks($famous_courses);
-
-        echo "<span style='color:black; float:right;''>{$total_time}k total downloads</span>";
-
-        echo "<div class='cards'>";
-
-        foreach ($famous_courses as $c) {
-          echo "
-            <div class='card'>
-              <h3>{$c['name']}</h3>
-              <p>{$c['description']}</p>
-
-              <div class='download-details'>
-                <span>" . formatDownloads($c['downloads']) . "</span>
-                <button class='primary-button'>Download PDF</button>
-              </div>
+            <div class="download-details">
+              <span><?= number_format($row['downloads'] / 1000, 1) ?>k downloads</span>
+              <button class="primary-button">Download PDF</button>
             </div>
-          ";
-        }
 
-        echo "</div>";
-      ?>
+            <div class="card-actions">
+              <a href="edit.php?id=<?= (int) $row['guide_id'] ?>">Edit</a>
+              <a href="delete.php?id=<?= (int) $row['guide_id'] ?>" class="delete-link">Delete</a>
+            </div>
+          </div>
+        <?php endforeach; ?>
+      </div>
     </div>
   </section>
 
 
-  <section class="popular">
+  <section class="popular" id="teaching">
   <div>
     <p>Our trending Pods</p>
     <h2>Recommended Listen</h2>
     <p>Curated audio lessons and educational podcasts created for students</p>
     <span>View all the Pods</span>
 
-    <?php
-      require_once "functions.php";
-      $pods = [
-        [
-          "name" => "Linear Algebra Master Podz",
-          "description" => "Comprehensive guide covering vector spaces, matrix eigenvalues, and singular value decomposition.",
-          "audio" => "horse.ogg",
-          "audio_mp3" => "media/correct.mp3"
-        ],
-        [
-          "name" => "Calculus & Optimization Podz",
-          "description" => "Learn derivatives, partial differentiation, gradient descent, and optimization techniques.",
-          "audio" => "calculus.ogg",
-          "audio_mp3" => "media/correct.mp3"
-        ]
-      ];
+    <div class="cards">
+      <?php if (!$pods): ?>
+        <p class="empty-message">No records found.</p>
+      <?php endif; ?>
 
+      <?php foreach ($pods as $p): ?>
+        <div class="card">
+          <h3><?= htmlspecialchars($p['title']) ?></h3>
+          <p><?= htmlspecialchars($p['description'] ?? '') ?></p>
 
-
-      $formattedPods = formattedName($pods);
-
-      echo "<div class='cards'>";
-
-      foreach ($formattedPods as $p) {
-        echo "
-          <div class='card'>
-            <h3>{$p['display_name']}</h3>
-            <p>{$p['description']}</p>
-
-            <audio controls>
-              <source src='{$p['audio']}' type='audio/ogg'>
-              <source src='{$p['audio_mp3']}' type='audio/mpeg'>
-              Your browser does not support the audio element.
-            </audio>
-          </div>
-        ";
-      }
-
-      echo "</div>";
-    ?>
+          <audio controls>
+            <?php if (!empty($p['audio_ogg'])): ?>
+              <source src="<?= htmlspecialchars($p['audio_ogg']) ?>" type="audio/ogg">
+            <?php endif; ?>
+            <?php if (!empty($p['audio_mp3'])): ?>
+              <source src="<?= htmlspecialchars($p['audio_mp3']) ?>" type="audio/mpeg">
+            <?php endif; ?>
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+      <?php endforeach; ?>
+    </div>
   </div>
 </section>
-</div>
 
 </div>
   </div>
 
 
-<section class="advertisement">
+<section class="advertisement" id="about">
 <figure>
-  <img src="media/podz.png" alt="him" style="width:400px">
+  <img src="uploads/podz.png" alt="Brandin 'Podz' Podzeimski" style="width:400px">
   <figcaption>Brandin 'Podz' Podzeimski</figcaption>
 </figure>
     <div>
@@ -219,12 +168,4 @@
 
 </main>
 
-
-  <footer id="contact">
-    <p>Copyright @ 2x</p>
-    <p class="footer-mail"><a href="#">bishesh10subedi@gmail.com</a></p>
-    <small>khai kei ta hola</small>
-  </footer>
-
-</body>
-</html>
+<?php require __DIR__ . '/footer.php'; ?>
