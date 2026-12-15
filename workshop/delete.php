@@ -7,7 +7,7 @@ if ($id === false || $id < 1) {
   exit;
 }
 
-$stmt = $pdo->prepare('SELECT guide_id, title FROM study_guide WHERE guide_id = :id');
+$stmt = $pdo->prepare('SELECT guide_id, title, guide_image FROM study_guide WHERE guide_id = :id');
 $stmt->execute(['id' => $id]);
 $record = $stmt->fetch();
 if (!$record) {
@@ -19,6 +19,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   try {
     $del = $pdo->prepare('DELETE FROM study_guide WHERE guide_id = :id');
     $del->execute(['id' => $id]);
+
+    if (!empty($record['guide_image'])) {
+      $path = __DIR__ . '/uploads/' . basename($record['guide_image']);
+      if (is_file($path)) {
+        unlink($path);
+      }
+    }
+
     header('Location: index.php');
     exit;
   } catch (PDOException $e) {

@@ -17,3 +17,7 @@ desktop.ini
 # IDE settings
 .idea/
 .vscode/
+
+config.php
+workshop/uploads/*
+!workshop/uploads/.gitkeep

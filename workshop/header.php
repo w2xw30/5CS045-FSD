@@ -16,7 +16,6 @@
         <li><a href="index.php#work">Study</a></li>
         <li><a href="index.php#about">About</a></li>
         <li><a href="index.php#teaching">Course</a></li>
-        <li><a href="add.php">Add Study Guide</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <button class="primary-button">

@@ -1,8 +1,3 @@
-<?php
-// Shared form for add.php and edit.php
-// Needs: $errors, $title, $description, $downloads, $categoryId, $levelId,
-//        $categories, $levels, $buttonText
-?>
 <?php if ($errors): ?>
   <ul class="errors">
     <?php foreach ($errors as $error): ?>
@@ -11,7 +6,7 @@
   </ul>
 <?php endif; ?>
 
-<form method="post">
+<form method="post" enctype="multipart/form-data">
   <label for="title">Title</label>
   <input type="text" id="title" name="title" maxlength="120"
          value="<?= htmlspecialchars($title) ?>">
@@ -44,6 +39,9 @@
       </option>
     <?php endforeach; ?>
   </select>
+
+  <label for="file">Image (JPG, PNG or WEBP, maximum 2 MB)</label>
+  <input type="file" id="file" name="file" accept="image/jpeg,image/png,image/webp">
 
   <div class="form-actions">
     <button type="submit" class="primary-button"><?= htmlspecialchars($buttonText) ?></button>

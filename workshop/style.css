@@ -653,3 +653,56 @@ footer small {
         padding: 20px;
     }
 }
+
+.hero-search select {
+    padding: 12px;
+    border: 1px solid silver;
+    border-radius: 8px;
+    background-color: white;
+    font-size: 14px;
+}
+
+.reset-link {
+    color: purple;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 8px 10px;
+}
+
+.reset-link:hover {
+    text-decoration: underline;
+}
+
+.form-page input[type="file"] {
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.pagination a {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid lightgray;
+    border-radius: 8px;
+    color: purple;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.pagination a:hover {
+    background-color: lavender;
+}
+
+.pagination a.active-page {
+    background-color: purple;
+    color: white;
+    border-color: purple;
+}
