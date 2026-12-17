@@ -17,3 +17,5 @@ desktop.ini
 # IDE settings
 .idea/
 .vscode/
+
+tutorial/config.php
