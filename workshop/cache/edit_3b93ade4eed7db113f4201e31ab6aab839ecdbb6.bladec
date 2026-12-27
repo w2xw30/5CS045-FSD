@@ -1,0 +1,11 @@
+<?php $_shouldextend[1]=1; ?>
+
+<?php $this->startSection('title', 'Edit Study Guide - PodzStudy'); ?>
+<?php $this->startSection('main_class', 'form-page'); ?>
+
+<?php $this->startSection('content'); ?>
+ <h1>Edit Study Guide</h1>
+ <?php echo $this->runChild('partials.guide-form', ['buttonText' => 'Save changes']); ?>
+<?php $this->stopSection(); ?>
+
+<?php if (isset($_shouldextend[1])) { echo $this->runChild('layout'); } ?>
